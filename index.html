@@ -188,7 +188,7 @@ async function exportWord(which){
  $('#exportStatus').textContent=T('جارٍ إعداد تقرير Word…');
  try{const bytes=buildDocx(data,issues,reviews),blob=new Blob([bytes],{type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=(which==='selected'?'Etisaq_Law95_Selected_':'Etisaq_Law95_Filtered_')+curLang.toUpperCase()+'.docx';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),3600000);$('#exportStatus').textContent=T('أُعد تقرير يضم %1 ملاحظة. ').replace('%1',num(issues.length));const retry=document.createElement('a');retry.href=url;retry.download=a.download;retry.textContent=T('تنزيل الملف إذا لم يبدأ تلقائياً');$('#exportStatus').append(retry);}catch(e){$('#exportStatus').textContent=T('تعذر إعداد الملف. أعد المحاولة.');console.error(e);}
 }
-function ui2(){document.title=T('اتساق | قانون سوق رأس المال ولائحته');
+function ui2(){try{document.title=T('اتساق | قانون سوق رأس المال ولائحته');}catch(e){}
  $$('#langSeg button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.l===curLang)));
  const n=document.getElementById('langNote');if(n){if(curLang==='ar'){n.hidden=true;}else{n.hidden=false;n.textContent=(curLang==='en'?'Unofficial translation for convenience; the Arabic text is the reference. ':'Traduction non officielle, fournie pour commodité ; le texte arabe fait foi. ')+'ترجمة غير رسمية للتيسير والنص العربي هو المرجع';}}}
 function applyLang(lang){curLang=lang;try{localStorage.setItem('etq-law95-lang',lang);}catch(e){}
