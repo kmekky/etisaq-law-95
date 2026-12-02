@@ -198,7 +198,7 @@ function applyLang(lang){curLang=lang;try{localStorage.setItem('etq-law95-lang',
  if(sel){sel.innerHTML='';const o0=document.createElement('option');o0.value='all';o0.textContent=T('جميع الموضوعات');sel.append(o0);
   for(const t of [...new Set(data.issues.map(i=>i.theme))]){const o=document.createElement('option');o.value=t;o.textContent=t;sel.append(o);}
   sel.selectedIndex=Math.min(Math.max(idx,0),sel.options.length-1);}
- xlateStatic();ui2();
+ xlateStatic();ui2();$('#allCount').textContent=num(data.issues.length);$('#ruleCount').textContent=num(data.issues.filter(i=>i.scope==='law').length);$('#procCount').textContent=num(data.issues.filter(i=>i.scope==='reg').length);$('#crossCount').textContent=num(data.issues.filter(i=>i.scope==='cross').length);$('#zoomReset').textContent=num(Math.round(zoom*100))+T('٪');
  if(window.__refreshOrigMap)window.__refreshOrigMap();
  filter();
  const fd=document.getElementById('finalDialog');if(window.__finalsRender&&fd&&fd.open)window.__finalsRender();}
