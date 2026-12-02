@@ -47,7 +47,7 @@ const XL_ATTRS=['placeholder','aria-label','title','data-help-text','data-guide-
 const XL_SKIP=new Set(['allCount','ruleCount','procCount','crossCount','zoomReset','selectedCount','resultCount','finalCount','mapCaption','mapTitle','results','detail','network','finalBody','sourceBody','methodBody','exportStatus','toast','helpSearchStatus','theme','graphTitle','graphDesc']);
 const AR_RE=/[؀-ۿ]/;
 function xlWalk(node){if(node.nodeType===3){if(curLang==='ar'){if(node._ar0!==undefined){node.nodeValue=node._ar0;node._ar0=undefined;}}
-else{const t=node.nodeValue;if(AR_RE.test(t)){if(node._ar0===undefined)node._ar0=t;const tr=T(t.trim());if(tr!==t.trim())node.nodeValue=tr;}}
+else{const t=node.nodeValue;if(AR_RE.test(t)&&node._ar0===undefined)node._ar0=t;const base=node._ar0!==undefined?node._ar0:t;if(AR_RE.test(base)){const tr=T(base.trim());if(tr!==base.trim())node.nodeValue=tr;}}
 return;}
 if(node.nodeType!==1)return;
 if(node.id&&XL_SKIP.has(node.id))return;
@@ -55,7 +55,7 @@ if(node.tagName==='SCRIPT'||node.tagName==='STYLE')return;
 if(node.getAttribute){if(!node._ar0a)node._ar0a={};
 for(const a of XL_ATTRS){const v=node.getAttribute(a);
 if(curLang==='ar'){if(node._ar0a[a]!==undefined){node.setAttribute(a,node._ar0a[a]);delete node._ar0a[a];}}
-else if(v&&AR_RE.test(v)){if(node._ar0a[a]===undefined)node._ar0a[a]=v;const tr=T(v);if(tr!==v)node.setAttribute(a,tr);}}}
+else{if(v&&AR_RE.test(v)&&node._ar0a[a]===undefined)node._ar0a[a]=v;const base=node._ar0a[a]!==undefined?node._ar0a[a]:v;if(base&&AR_RE.test(base)){const tr=T(base);if(tr!==base)node.setAttribute(a,tr);}}}}
 for(const ch of [...node.childNodes])xlWalk(ch);}
 function xlateStatic(){for(const sel of ['a.skip','header.topbar','section.intro','section.stats','.scope-nav','.results-panel','.map-card','footer.footer','#sourceDialog','#methodDialog','#finalDialog','#helpDialog']){const el=document.querySelector(sel);if(el)xlWalk(el);}}
 
