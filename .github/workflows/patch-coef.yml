@@ -1,0 +1,23 @@
+name: patch-coef
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/patch-coef.yml'
+permissions:
+  contents: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Load coef-note.js
+        run: |
+          if ! grep -q 'coef-note.js' index.html; then
+            sed -i 's#</body>#<script src="coef-note.js"></script></body>#' index.html
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add index.html
+            git commit -m "Load coef-note.js (consistency coefficient notice)"
+            git push
+          fi
