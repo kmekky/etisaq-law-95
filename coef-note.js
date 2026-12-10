@@ -20,9 +20,10 @@ function render(){
 }
 function mount(){
  render();
+ try{new MutationObserver(function(){render()}).observe(document.documentElement,{attributes:true,attributeFilter:['lang','dir']})}catch(e){}
  document.addEventListener('click',function(e){
-  var lb=e.target.closest?e.target.closest('[data-l]'):null;
-  if(lb)setTimeout(render,30);
+  var lb=e.target.closest?e.target.closest('[data-l],[data-lang],.lang-seg button'):null;
+  if(lb)setTimeout(render,150);
  },true);
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();
